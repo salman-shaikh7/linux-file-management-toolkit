@@ -39,7 +39,7 @@ Archives preserve data and metadata according to the format and settings used; t
 
 ## Practice workflow
 
-Run these commands from the project directory. The sample `data` directory contains text, image, and PDF files. Use a separate extraction directory to avoid overwriting the originals.
+From the project directory, first run `cd archive`. Run the commands below from the `archive` directory. The sample `data` directory contains text, image, and PDF files. Use a separate extraction directory to avoid overwriting the originals. The existing experiment already has `data.tar` and `extracted`; use a fresh practice directory if repeating the creation and extraction steps.
 
 ```bash
 # Inspect files and record the original filesystem metadata.

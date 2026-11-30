@@ -4,6 +4,11 @@ A learning project to explore Linux file handling and storage while making perso
 
 The motivation comes from multiple mobile backups containing files spread across different folders, including duplicate photos. The long-term goal is to make those files easier to find while keeping the original data safe.
 
+## Lessons
+
+- [Archiving and file verification](archive/archive.md)
+- [Compression practice](compression/README.md)
+
 ## Project status
 
 Planning stage. There is no implementation yet.
