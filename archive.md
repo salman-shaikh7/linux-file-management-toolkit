@@ -4,6 +4,39 @@
 
 Explore what happens to file contents and filesystem metadata when a directory is archived with TAR and extracted. TAR combines files into an archive; a plain `.tar` archive does not compress them.
 
+## Archiving and compression
+
+**Archiving** packages files and directories into a container, usually recording their paths and some metadata. **Compression** encodes data to reduce its size. They solve different problems and can be used together:
+
+```text
+files and folders → data.tar → data.tar.gz
+                     archive    compress
+```
+
+Compression savings depend on the content: text often compresses well, while JPEG images and MP4 videos are already compressed and may save little. A compressed archive can even be larger than its input because of overhead. Creating an archive alone is not a backup strategy: a backup also needs independent copies and a tested way to restore them.
+
+### Common tools and formats
+
+| Tool or format | Purpose | Common use |
+|---|---|---|
+| `tar` / `.tar` | Archives files and directories without compression by default | Packaging Linux files and preserving selected metadata |
+| `cpio` / `.cpio` | Archives a supplied list of files | Linux system archives and initramfs images |
+| `ar` / `.a` | Archives files, especially compiled object files | Static libraries and some package formats |
+| `gzip`, `bzip2`, `xz`, `zstd` | Compress a data stream or file; commonly paired with TAR | Compressed archives such as `.tar.gz`, `.tar.xz`, and `.tar.zst` |
+| `zip` / `.zip` | Archives multiple files and can compress each entry; store mode skips compression | Sharing across Linux, Windows, and macOS |
+| `7z` / `.7z` | Archives and supports compression | Compressed collections handled by compatible 7-Zip tools |
+
+Format support, compression speed, and metadata preservation vary by tool, options, filesystem and platform. In particular, don't assume that permissions, ownership, timestamps, ACLs or extended attributes will all survive a transfer: choose the appropriate options and test a restore.
+
+### Why archive files?
+
+- **Transfer or distribute:** bundle a directory tree into one file for sending or releasing software.
+- **Back up and restore:** package a set of files for storage and later extraction, with separately maintained backup copies.
+- **Keep a snapshot for a task:** capture files as they were at a point in time, such as logs for troubleshooting. Files changing during creation may not form a consistent snapshot.
+- **Package system components:** create package contents, static libraries or early-boot filesystem images.
+
+Archives preserve data and metadata according to the format and settings used; they do not automatically deduplicate files or protect against corruption. Checksums and restore tests help verify results.
+
 ## Practice workflow
 
 Run these commands from the project directory. The sample `data` directory contains text, image, and PDF files. Use a separate extraction directory to avoid overwriting the originals.
