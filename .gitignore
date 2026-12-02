@@ -1,4 +1,4 @@
-# Local practice files and generated results
+.gitignore
 /archive/data/
 /archive/extracted/
 /archive/data.tar
@@ -8,3 +8,7 @@
 /archive/tar-file-metadata.txt
 /compression/*
 !/compression/*.md
+
+# Private mobile-backup samples and analysis results
+/mobile-backup-work/
+.github

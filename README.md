@@ -1,13 +1,13 @@
 # Linux File Management Toolkit
 
-A learning project to explore Linux file handling and storage while making personal backups easier to understand and organize.
-
-The motivation comes from multiple mobile backups containing files spread across different folders, including duplicate photos. The long-term goal is to make those files easier to find while keeping the original data safe.
+A hands-on learning project for Linux file handling and storage. The focus is on understanding how Linux tools handle file contents and metadata, then verifying what happened with disposable sample files.
 
 ## Lessons
 
 - [Archiving and file verification](archive/archive.md)
 - [Compression practice](compression/README.md)
+
+The TAR and ZIP exercises distinguish file contents, filesystem metadata (such as timestamps and permissions), and embedded metadata. Plain TAR bundles files without compressing them; ZIP combines archiving and compression, while gzip compresses a stream or file. Extraction creates new filesystem objects, so verify contents and metadata separately. The ZIP exercise used SHA-256 to verify file contents; `cmp` can compare bytes directly.
 
 ## Project status
 
@@ -23,7 +23,7 @@ Scan a directory and report exact duplicate files without changing the source fi
 - Identify files with the same name but different contents.
 - Create and verify backup manifests using hashes.
 - Preview an organization plan before copying or moving files.
-- Explore visually similar photos that are not exact duplicates.
+- Compare filesystem timestamps with metadata embedded in files.
 
 These are directions for learning, not a fixed feature list. The design and implementation will evolve as the project develops.
 
